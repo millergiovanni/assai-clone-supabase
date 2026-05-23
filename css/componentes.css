@@ -1,0 +1,40 @@
+/* 
+ * componentes.css
+ * Estilos específicos para modais, animações e componentes complexos 
+ */
+
+/* Modais */
+.modal { 
+    display: none; 
+}
+
+.modal.active { 
+    display: flex; 
+}
+
+/* Animações e Utilitários */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn { 
+    animation: fadeIn 0.3s ease-out forwards; 
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+/* Guide Box do Supabase */
+.guide-box pre { 
+    background: #1e293b; 
+    color: #cbd5e1; 
+    padding: 12px; 
+    border-radius: 8px; 
+    font-family: monospace; 
+    font-size: 13px; 
+    overflow-x: auto;
+    border: 1px solid #334155;
+}

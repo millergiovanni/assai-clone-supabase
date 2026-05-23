@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assaí Atacadista - Clone Educacional (Vercel Ready)</title>
+    
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS: Tailwind Configurado via CDN para agilidade -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#E31D37',
+                            darkRed: '#C2172D',
+                            gray: '#333333',
+                            lightGray: '#F3F4F6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS Customizado -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- ==========================================
+         HTML: Header e Navegação
+         ========================================== -->
+    <div class="bg-brand-gray text-white text-[11px] py-1.5 px-4 flex justify-center md:justify-end gap-6">
+        <a href="#" class="hover:underline focus-visible:ring-2 focus-visible:ring-white">Atendimento</a>
+        <a href="#" class="hover:underline focus-visible:ring-2 focus-visible:ring-white">Nossas Lojas</a>
+        <a href="#" class="hover:underline focus-visible:ring-2 focus-visible:ring-white">Trabalhe Conosco</a>
+    </div>
+
+    <header class="bg-brand-red text-white sticky top-0 z-40 shadow-md">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between gap-4 flex-wrap md:flex-nowrap">
+            <button onclick="window.uiModule.toggleMobileMenu && window.uiModule.toggleMobileMenu()" aria-label="Abrir menu" class="md:hidden text-2xl p-2 focus-visible:bg-brand-darkRed rounded">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <a href="#" aria-label="Página Inicial" class="flex-shrink-0 text-2xl font-black tracking-tighter flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-white rounded p-1">
+                <i class="fas fa-shopping-basket text-3xl text-yellow-400"></i>
+                <div class="leading-none flex flex-col">
+                    <span>ASSAÍ</span>
+                    <span class="text-[10px] font-medium tracking-widest uppercase">Atacadista</span>
+                </div>
+            </a>
+
+            <div class="w-full order-last md:order-none md:flex-1 md:max-w-3xl relative mt-2 md:mt-0">
+                <form onsubmit="window.uiModule.handleSearch(event)" class="relative">
+                    <label for="searchInput" class="sr-only">Buscar produtos</label>
+                    <input type="text" id="searchInput" placeholder="Busque por produtos, marcas..." aria-label="Buscar produtos" class="w-full text-brand-gray py-3 px-5 pr-12 rounded-full focus:outline-none focus:ring-4 focus:ring-yellow-400 shadow-inner text-sm font-medium">
+                    <button type="submit" aria-label="Buscar" class="absolute right-2 top-1/2 -translate-y-1/2 text-brand-red text-lg p-2 rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-4 flex-shrink-0">
+                <button onclick="window.uiModule.toggleModal('locationModal')" class="hidden sm:flex flex-col items-center hover:text-yellow-400 focus-visible:ring-2 focus-visible:ring-white p-2 rounded transition-colors" aria-label="Encontrar Loja">
+                    <i class="fas fa-map-marker-alt text-xl mb-1"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-wider">Lojas</span>
+                </button>
+                <button onclick="window.uiModule.toggleModal('loginModal')" class="flex flex-col items-center hover:text-yellow-400 focus-visible:ring-2 focus-visible:ring-white p-2 rounded transition-colors" aria-label="Fazer Login">
+                    <i class="fas fa-user text-xl mb-1"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-wider" id="userStatusLabel">Entrar</span>
+                </button>
+                <button onclick="window.uiModule.toggleCart()" class="flex flex-col items-center hover:text-yellow-400 focus-visible:ring-2 focus-visible:ring-white p-2 rounded transition-colors relative" aria-label="Ver Carrinho">
+                    <i class="fas fa-shopping-cart text-xl mb-1"></i>
+                    <span class="text-[10px] font-bold uppercase tracking-wider">Carrinho</span>
+                    <span id="cartCount" class="absolute top-0 right-0 bg-yellow-400 text-brand-gray text-[10px] font-black rounded-full h-5 w-5 flex items-center justify-center border-2 border-brand-red shadow-sm">0</span>
+                </button>
+            </div>
+        </div>
+        
+        <nav class="hidden md:block bg-brand-darkRed shadow-inner">
+            <ul class="container mx-auto px-4 flex justify-center space-x-8 text-sm font-bold uppercase tracking-wide" id="categoryNav">
+                <!-- Categories injected via JS -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         HTML: Conteúdo Principal
+         ========================================== -->
+    <main class="flex-grow">
+        <!-- Banner Carrossel -->
+        <section class="relative w-full h-48 md:h-80 lg:h-96 bg-gray-200 overflow-hidden group" aria-label="Banners de Promoção">
+            <div id="carousel" class="flex transition-transform duration-700 ease-in-out h-full w-full">
+                <!-- Slide 1 -->
+                <div class="min-w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-brand-red via-red-700 to-brand-darkRed text-white p-4">
+                    <h2 class="text-3xl md:text-5xl lg:text-7xl font-black mb-2 uppercase tracking-tight text-center drop-shadow-md">Festival da Economia</h2>
+                    <p class="text-lg md:text-2xl font-medium text-yellow-300 text-center drop-shadow">Preços imperdíveis para você lucrar mais!</p>
+                </div>
+                <!-- Slide 2 -->
+                <div class="min-w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-yellow-400 via-yellow-500 to-orange-500 text-brand-gray p-4">
+                    <h2 class="text-3xl md:text-5xl lg:text-7xl font-black mb-2 uppercase tracking-tight text-center drop-shadow-md text-white">Mês do Comerciante</h2>
+                    <p class="text-lg md:text-2xl font-bold text-brand-darkRed text-center">Ofertas exclusivas em fardos e caixas.</p>
+                </div>
+            </div>
+            <!-- Controles -->
+            <button onclick="window.uiModule.prevSlide()" aria-label="Banner anterior" class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-red w-10 h-10 md:w-14 md:h-14 rounded-full shadow-lg flex items-center justify-center text-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                <i class="fas fa-chevron-left -ml-1"></i>
+            </button>
+            <button onclick="window.uiModule.nextSlide()" aria-label="Próximo banner" class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-brand-red w-10 h-10 md:w-14 md:h-14 rounded-full shadow-lg flex items-center justify-center text-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                <i class="fas fa-chevron-right -mr-1"></i>
+            </button>
+        </section>
+
+        <section class="container mx-auto px-4 py-10 md:py-16">
+            <div class="flex items-end justify-between mb-8 border-b-2 border-brand-red/20 pb-4">
+                <div>
+                    <h2 class="text-2xl md:text-4xl font-black text-brand-gray tracking-tight" id="sectionTitle">Ofertas em <span class="text-brand-red">Destaque</span></h2>
+                    <p class="text-sm text-gray-500 mt-1">Aproveite nossos preços de atacado e varejo.</p>
+                </div>
+            </div>
+
+            <div id="loadingProducts" class="hidden text-center py-12">
+                <i class="fas fa-spinner fa-spin text-4xl text-brand-red"></i>
+                <p class="mt-4 text-brand-gray font-bold">Carregando produtos...</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-6" id="productGrid">
+                <!-- Injetado via JS -->
+            </div>
+        </section>
+        
+        <section class="container mx-auto px-4 pb-16">
+            <div class="bg-gradient-to-r from-[#003366] to-[#00509E] rounded-2xl p-6 md:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl relative overflow-hidden">
+                <div class="flex flex-col md:flex-row items-center gap-6 relative z-10 text-center md:text-left">
+                    <div class="w-20 h-20 bg-yellow-400 rounded-full flex items-center justify-center shrink-0 shadow-lg border-4 border-yellow-300">
+                        <i class="fas fa-credit-card text-4xl text-[#003366]"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl md:text-3xl font-black mb-2 text-yellow-400 drop-shadow-sm">Cartão Passaí</h3>
+                        <p class="text-blue-100 text-sm md:text-base font-medium max-w-lg">Pague preço de atacado a partir de 1 unidade. Sujeito a análise de crédito.</p>
+                    </div>
+                </div>
+                <button class="w-full md:w-auto bg-yellow-400 text-[#003366] font-black py-4 px-10 rounded-full hover:bg-yellow-300 transition-colors shadow-lg focus-visible:ring-4 focus-visible:ring-white uppercase tracking-wide text-sm">
+                    Peça o seu agora
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         HTML: Rodapé
+         ========================================== -->
+    <footer class="bg-brand-gray text-gray-300 pt-16 pb-8 border-t-8 border-brand-red">
+        <div class="container mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div>
+                <h3 class="text-white font-bold text-lg mb-6 flex items-center gap-2"><i class="fas fa-building text-brand-red"></i> Institucional</h3>
+                <ul class="space-y-3 text-sm font-medium">
+                    <li><a href="#" class="hover:text-white">Nossa História</a></li>
+                    <li><a href="#" class="hover:text-white">Lojas</a></li>
+                    <li><a href="#" class="hover:text-white">Trabalhe Conosco</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-bold text-lg mb-6 flex items-center gap-2"><i class="fas fa-headset text-brand-red"></i> Atendimento</h3>
+                <ul class="space-y-3 text-sm font-medium">
+                    <li><a href="#" class="hover:text-white">Fale Conosco</a></li>
+                    <li><a href="#" class="hover:text-white">Dúvidas Frequentes</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-bold text-lg mb-6 flex items-center gap-2"><i class="fas fa-shield-check text-brand-red"></i> Privacidade</h3>
+                <ul class="space-y-3 text-sm font-medium">
+                    <li><a href="#" class="hover:text-white">Política de Privacidade</a></li>
+                    <li><a href="#" class="hover:text-white">Termos de Uso</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-bold text-lg mb-6 flex items-center gap-2"><i class="fas fa-envelope-open-text text-brand-red"></i> Receba Ofertas</h3>
+                <form onsubmit="window.uiModule.handleNewsletter && window.uiModule.handleNewsletter(event)" class="flex flex-col gap-3">
+                    <input type="email" required placeholder="Seu e-mail" class="w-full py-3 px-4 rounded text-brand-gray font-medium focus:ring-2 focus:ring-brand-red border-none">
+                    <button type="submit" class="bg-brand-red hover:bg-brand-darkRed text-white font-bold py-3 px-4 rounded transition-colors uppercase text-sm">
+                        Cadastrar
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-4 pt-8 border-t border-gray-700 text-center">
+            <p class="text-[11px] text-gray-500 leading-relaxed bg-gray-800/50 p-4 rounded border border-gray-700">
+                <strong class="text-yellow-500"><i class="fas fa-exclamation-triangle mr-1"></i> AVISO EDUCACIONAL:</strong> 
+                Este site é um clone estritamente educacional, desenvolvido para demonstração de arquitetura front-end e <strong>preparado para integração com banco de dados Supabase e Deploy na Vercel</strong>. 
+                Não possui vínculo com o Assaí Atacadista real. Os dados são mockados localmente.
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- ==========================================
+         HTML: Modais e Overlays
+         ========================================== -->
+    
+    <div id="cookieBanner" class="fixed bottom-0 left-0 w-full bg-white border-t-4 border-brand-red p-4 z-50 flex items-center justify-between gap-6 transition-transform translate-y-full duration-500">
+        <div class="text-sm text-brand-gray">
+            <p>Utilizamos cookies. Ao continuar, você concorda com a <a href="#" class="text-brand-red underline">Política de Privacidade</a>.</p>
+        </div>
+        <button onclick="window.uiModule.acceptCookies()" class="bg-brand-red text-white font-bold py-2 px-6 rounded-full">Aceitar</button>
+    </div>
+
+    <div id="loginModal" class="modal fixed inset-0 bg-brand-gray/80 z-50 items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden relative" id="loginModalContent">
+            <button onclick="window.uiModule.toggleModal('loginModal')" class="absolute top-4 right-4 text-gray-400 p-2"><i class="fas fa-times"></i></button>
+            <div class="p-8">
+                <h2 class="text-2xl font-black text-brand-gray text-center mb-6">Acesse sua conta</h2>
+                <form onsubmit="window.authModule.handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-brand-gray mb-1">E-mail</label>
+                        <input type="email" id="authEmail" required class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:border-brand-red">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-brand-gray mb-1">Senha</label>
+                        <input type="password" id="authPassword" required class="w-full border-2 border-gray-200 rounded-lg px-4 py-3 focus:border-brand-red">
+                    </div>
+                    <button type="submit" class="w-full bg-brand-red text-white font-black py-3 rounded-lg uppercase">Entrar / Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="fixed inset-y-0 right-0 w-full sm:w-[400px] bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 bg-brand-red text-white flex justify-between items-center shadow-md z-10">
+            <h2 class="text-xl font-black"><i class="fas fa-shopping-cart text-yellow-400"></i> Meu Carrinho</h2>
+            <button onclick="window.uiModule.toggleCart()" class="text-white hover:text-yellow-400"><i class="fas fa-times text-xl"></i></button>
+        </div>
+        <div id="cartItems" class="flex-grow overflow-y-auto p-4 space-y-3 bg-gray-50">
+            <div id="emptyCartMessage" class="text-center text-gray-500 mt-20">
+                <i class="fas fa-shopping-basket text-4xl mb-4 text-gray-300"></i>
+                <h3 class="text-lg font-bold">Seu carrinho está vazio</h3>
+            </div>
+        </div>
+        <div class="p-5 border-t border-gray-200 bg-white">
+            <div class="flex justify-between items-end mb-4">
+                <span class="text-gray-500 font-bold uppercase text-sm">Total Estimado</span>
+                <span id="cartTotal" class="text-3xl font-black text-brand-red">R$ 0,00</span>
+            </div>
+            <button onclick="window.cartModule.checkout()" class="w-full bg-[#00A859] text-white font-black py-4 rounded-lg flex justify-center items-center gap-2">
+                <i class="fas fa-check-circle"></i> Finalizar Compra
+            </button>
+        </div>
+    </div>
+    <div id="cartOverlay" onclick="window.uiModule.toggleCart()" class="fixed inset-0 bg-brand-gray/50 z-40 hidden opacity-0 transition-opacity"></div>
+
+    <!-- Injeção dos Scripts Fixos para Local -->
+    <script src="./js/supabase-client.js"></script>
+    <script src="./js/produtos.js"></script>
+    <script src="./js/carrinho.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/ui.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>

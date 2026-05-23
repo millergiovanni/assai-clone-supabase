@@ -1,0 +1,27 @@
+/* 
+ * style.css
+ * Base e importações principais 
+ */
+
+@import url('./css/componentes.css');
+
+/* Base & Acessibilidade */
+:focus { 
+    outline: none; 
+}
+
+:focus-visible { 
+    outline: 3px solid #FFD700; 
+    outline-offset: 2px; 
+}
+
+body { 
+    font-family: 'Montserrat', sans-serif; 
+    color: #333333; 
+    background-color: #F9FAFB; 
+    overflow-x: hidden;
+}
+
+/* Hide Scrollbar util */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

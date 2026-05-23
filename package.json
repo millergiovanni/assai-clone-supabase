@@ -1,0 +1,15 @@
+{
+  "name": "assai-clone-supabase",
+  "version": "1.0.0",
+  "description": "Clone Educacional Assaí Atacadista preparado para Supabase e Vercel",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'No build step required for plain HTML/JS' && exit 0"
+  },
+  "keywords": ["assai", "clone", "supabase", "vercel", "frontend"],
+  "author": "Engenheiro de Software",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

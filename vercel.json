@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "name": "assai-clone-supabase",
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/$1",
+      "headers": {
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Access-Control-Allow-Origin": "*"
+      }
+    }
+  ]
+}
